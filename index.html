@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Happy Birthday</title>
+<style>body{margin:0;font-family:sans-serif;background:linear-gradient(#ffd6ea,#fff);overflow:hidden;text-align:center}#c{position:fixed;inset:0;z-index:-1}button{padding:12px 20px;border-radius:30px;border:none;background:#ff5fa2;color:#fff}#gift{font-size:80px;cursor:pointer;margin-top:60px}.hidden{display:none}.heart{position:fixed;color:#ff4d88;animation:f 6s linear forwards}@keyframes f{to{transform:translateY(-110vh);opacity:0}}</style></head><body><canvas id="c"></canvas><div id="gift">🎁</div><div id="main" class="hidden"><h1>Selamat Ulang Tahun<br>Putri Bunga Natasya 💖</h1><p id="t"></p><img id="ph" src="foto1.jpg" style="width:80%;max-width:320px;border-radius:20px"><br><button onclick="m.paused?m.play():m.pause()">🎵 Shape of My Heart</button><audio id="m" src="shape.mp3"></audio></div>
+<script>
+gift.onclick=()=>{gift.classList.add('hidden');main.classList.remove('hidden')}
+let msg="Selamat ulang tahun Putri Bunga Natasya. Semoga selalu sehat, bahagia, dan semua impianmu tercapai. Terima kasih sudah hadir dan menjadi alasan banyak senyumku. Aku sayang kamu ❤️";
+let i=0;setInterval(()=>{if(i<msg.length)t.textContent+=msg[i++]},40);
+let imgs=["foto1.jpg","foto2.jpg"],k=0;setInterval(()=>{k=(k+1)%2;ph.src=imgs[k]},3000);
+setInterval(()=>{let h=document.createElement('div');h.className='heart';h.textContent='❤';h.style.left=Math.random()*100+'vw';h.style.bottom='-20px';h.style.fontSize=(20+Math.random()*20)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),6000)},200);
+const cv=c,ctx=cv.getContext('2d');function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();onresize=rs;let conf=[...Array(150)].map(()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:2+Math.random()*4,v:1+Math.random()*3}));
+(function a(){ctx.clearRect(0,0,cv.width,cv.height);conf.forEach(o=>{ctx.fillStyle='hsl('+Math.random()*360+',90%,60%)';ctx.fillRect(o.x,o.y,o.r,o.r);o.y+=o.v;if(o.y>cv.height)o.y=0});requestAnimationFrame(a)})();
+</script></body></html>
